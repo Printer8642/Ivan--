@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер систем числення</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: #e8f5e9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header .college {
+            font-size: 13px;
+            color: #388e3c;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .header .student {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 2px solid #a5d6a7;
+            border-radius: 4px;
+            width: 380px;
+            padding: 32px 28px;
+        }
+
+        .card-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2e7d32;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            border: 1.5px solid #a5d6a7;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 9px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #388e3c;
+            background: #f1f8e9;
+            cursor: pointer;
+            border: none;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab.active {
+            background: #388e3c;
+            color: #fff;
+        }
+
+        .tab:not(:last-child) {
+            border-right: 1.5px solid #a5d6a7;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #a5d6a7;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            color: #222;
+            background: #f9fbe7;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #388e3c;
+        }
+
+        input[type="text"].error {
+            border-color: #c62828;
+            background: #fff3f3;
+        }
+
+        .error-msg {
+            font-size: 11px;
+            color: #c62828;
+            margin-top: 5px;
+            min-height: 15px;
+        }
+
+        .result-wrap {
+            background: #f1f8e9;
+            border: 1.5px solid #a5d6a7;
+            border-radius: 4px;
+            padding: 12px 14px;
+            min-height: 48px;
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .result-wrap.empty {
+            color: #bbb;
+            font-size: 13px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #388e3c;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: #2e7d32; }
+        .btn:active { background: #1b5e20; }
+
+        .hint-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .hint {
+            flex: 1;
+            background: #f1f8e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .hint strong {
+            display: block;
+            color: #2e7d32;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="college">Харківський політехнічний фаховий коледж</div>
+    <div class="student">Студент: Святуха Іван Дмитрович &nbsp;|&nbsp; Група: 46IC &nbsp;|&nbsp; Варіант 16</div>
+</div>
+
+<div class="card">
+    <div class="card-title">Конвертер числення</div>
+    <div class="card-subtitle">Десяткова система ↔ Вісімкова система</div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="setMode('dec2oct')">DEC → OCT</button>
+        <button class="tab" onclick="setMode('oct2dec')">OCT → DEC</button>
+    </div>
+
+    <div class="field-group">
+        <div class="field-label" id="inputLabel">Введіть десяткове число</div>
+        <input type="text" id="inputField" placeholder="Наприклад: 255" oninput="handleInput(event)" />
+        <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <div class="field-group">
+        <div class="field-label" id="outputLabel">Результат (вісімкова)</div>
+        <div class="result-wrap empty" id="resultBox">результат з'явиться тут</div>
+    </div>
+
+    <button class="btn" onclick="convert()">Конвертувати</button>
+
+    <div class="hint-row">
+        <div class="hint"><strong id="h1">DEC (основа 10)</strong>Дозволені цифри: 0–9</div>
+        <div class="hint"><strong id="h2">OCT (основа 8)</strong>Дозволені цифри: 0–7</div>
+    </div>
+</div>
+
+<script>
+    let mode = 'dec2oct';
+
+    function setMode(m) {
+        mode = m;
+        document.querySelectorAll('.tab').forEach((t, i) => {
+            t.classList.toggle('active', (m === 'dec2oct' && i === 0) || (m === 'oct2dec' && i === 1));
+        });
+        document.getElementById('inputField').value = '';
+        document.getElementById('errorMsg').textContent = '';
+        setEmpty();
+        if (m === 'dec2oct') {
+            document.getElementById('inputLabel').textContent = 'Введіть десяткове число (цифри 0–9)';
+            document.getElementById('outputLabel').textContent = 'Результат (вісімкова)';
+            document.getElementById('h1').textContent = 'DEC (основа 10)';
+            document.getElementById('h2').textContent = 'OCT (основа 8)';
+        } else {
+            document.getElementById('inputLabel').textContent = 'Введіть вісімкове число (цифри 0–7)';
+            document.getElementById('outputLabel').textContent = 'Результат (десяткова)';
+            document.getElementById('h1').textContent = 'OCT (основа 8)';
+            document.getElementById('h2').textContent = 'DEC (основа 10)';
+        }
+    }
+
+    function handleInput(e) {
+        const inp = e.target;
+        const val = inp.value;
+        const pattern = mode === 'dec2oct' ? /[^0-9\-]/g : /[^0-7\-]/g;
+        const clean = val.replace(pattern, '').replace(/(?!^)-/g, '');
+        if (clean !== val) {
+            inp.value = clean;
+            inp.classList.add('error');
+            document.getElementById('errorMsg').textContent =
+                mode === 'dec2oct' ? '⚠ Дозволені лише цифри 0–9' : '⚠ Дозволені лише цифри 0–7';
+            setTimeout(() => {
+                inp.classList.remove('error');
+                document.getElementById('errorMsg').textContent = '';
+            }, 1500);
+        }
+    }
+
+    function decToOct(num) {
+        if (num === 0) return '0';
+        let neg = num < 0;
+        if (neg) num = -num;
+        let res = '';
+        while (num > 0) {
+            res = (num % 8).toString() + res;
+            num = Math.floor(num / 8);
+        }
+        return (neg ? '-' : '') + res;
+    }
+
+    function octToDec(s) {
+        let neg = s[0] === '-';
+        if (neg) s = s.slice(1);
+        let res = 0, pow = 1;
+        for (let i = s.length - 1; i >= 0; i--) {
+            res += (s[i].charCodeAt(0) - 48) * pow;
+            pow *= 8;
+        }
+        return neg ? -res : res;
+    }
+
+    function setEmpty() {
+        const b = document.getElementById('resultBox');
+        b.textContent = "результат з'явиться тут";
+        b.classList.add('empty');
+    }
+
+    function convert() {
+        const inp = document.getElementById('inputField');
+        const val = inp.value.trim();
+        const err = document.getElementById('errorMsg');
+        if (!val || val === '-') {
+            inp.classList.add('error');
+            err.textContent = '⚠ Поле не може бути порожнім';
+            setTimeout(() => { inp.classList.remove('error'); err.textContent = ''; }, 2000);
+            return;
+        }
+        const b = document.getElementById('resultBox');
+        b.textContent = mode === 'dec2oct' ? decToOct(parseInt(val, 10)) : octToDec(val);
+        b.classList.remove('empty');
+        err.textContent = '';
+    }
+</script>
+</body>
+</html>
